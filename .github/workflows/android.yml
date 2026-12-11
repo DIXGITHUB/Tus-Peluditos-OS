@@ -22,7 +22,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # El runner ya trae el SDK de Android; solo falta la plataforma que pide Capacitor.
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
       # Misma llave de firma entre compilaciones, para que el APK nuevo se instale encima del anterior.
       - uses: actions/cache@v4
         with:
