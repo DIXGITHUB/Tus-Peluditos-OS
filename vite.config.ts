@@ -2,9 +2,9 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// En el programa de Windows (Tauri) la app se sirve desde la raíz y no usa service worker.
-const tauri = !!process.env.TAURI_ENV_PLATFORM
-const base = tauri ? '/' : '/Tus-Peluditos-OS/'
+// En el programa de Windows (Tauri) y en el APK de Android (Capacitor) la app se sirve desde la raíz y no usa service worker.
+const nativo = !!process.env.TAURI_ENV_PLATFORM || !!process.env.CAPACITOR
+const base = nativo ? '/' : '/Tus-Peluditos-OS/'
 
 export default defineConfig({
   base,
@@ -12,7 +12,7 @@ export default defineConfig({
   server: { port: 5173, strictPort: true },
   plugins: [
     react(),
-    ...(tauri ? [] : [VitePWA({
+    ...(nativo ? [] : [VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],

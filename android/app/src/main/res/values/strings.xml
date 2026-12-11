@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tus Peluditos OS</string>
+    <string name="title_activity_main">Tus Peluditos OS</string>
+    <string name="package_name">cl.tuspeluditos.os</string>
+    <string name="custom_url_scheme">cl.tuspeluditos.os</string>
+</resources>
